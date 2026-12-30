@@ -412,6 +412,7 @@ static int read_boot_region(struct exfat_blk_dev *bd, struct pbr **pbr,
 			    bool verbose)
 {
 	struct pbr *bs;
+	uint64_t clu_max_count;
 	int ret = -EINVAL;
 
 	*pbr = NULL;
@@ -496,9 +497,9 @@ static int read_boot_region(struct exfat_blk_dev *bd, struct pbr **pbr,
 				bs->bsx.sect_per_clus_bits;
 	if (le32_to_cpu(bs->bsx.clu_count) > clu_max_count) {
 		if (verbose)
-			exfat_err("too large cluster count: %u, expected: %u\n",
+			exfat_err("too large cluster count: %u, expected: %" PRIu64 "\n",
 				  le32_to_cpu(bs->bsx.clu_count),
-				  bd->num_clusters);
+				  clu_max_count);
 		goto err;
 	}
 
